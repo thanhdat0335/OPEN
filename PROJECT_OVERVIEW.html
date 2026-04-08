@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam Detection Tool - Project Structure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .tree {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+        
+        .file-list {
+            list-style: none;
+        }
+        
+        .file-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 3px;
+        }
+        
+        .file-list .file {
+            color: #333;
+        }
+        
+        .file-list .desc {
+            color: #666;
+            font-size: 0.9em;
+            margin-left: 20px;
+            display: block;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .quick-start {
+            background: #e8f4f8;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .quick-start h3 {
+            color: #17a2b8;
+            margin-bottom: 10px;
+        }
+        
+        .quick-start ol {
+            margin-left: 20px;
+        }
+        
+        .quick-start li {
+            margin: 5px 0;
+            color: #333;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .feature-card h4 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ Scam Detection Tool MVP</h1>
+            <p>Công cụ phát hiện nội dung lừa đảo trực tuyến</p>
+        </header>
+        
+        <div class="content">
+            <!-- Project Statistics -->
+            <div class="section">
+                <h2 class="section-title">📊 Thống kê dự án</h2>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="number">14</div>
+                        <div class="label">File chính</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">4</div>
+                        <div class="label">Module Python</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">2</div>
+                        <div class="label">Phương pháp phát hiện</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">30+</div>
+                        <div class="label">Từ khóa lừa đảo</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project Structure -->
+            <div class="section">
+                <h2 class="section-title">📁 Cấu trúc dự án</h2>
+                <div class="tree">
+d:\OPEN\<br>
+├── 📄 <strong>Scam_Detection_MVP_Architecture.md</strong> - Tài liệu kiến trúc gốc<br>
+├── 🚀 <strong>app.py</strong> - Ứng dụng Streamlit chính (CHẠY FILE NÀY)<br>
+├── 🔧 <strong>nlp_preprocessing.py</strong> - Module tiền xử lý NLP<br>
+├── 📊 <strong>rule_based_detector.py</strong> - Detector phương pháp luật định<br>
+├── 🤖 <strong>ml_detector.py</strong> - Detector phương pháp học máy<br>
+├── 📚 <strong>sample_data.py</strong> - Dữ liệu mẫu cho huấn luyện<br>
+├── 🧪 <strong>test_system.py</strong> - Script kiểm tra hệ thống<br>
+├── 📖 <strong>README.md</strong> - Tài liệu đầy đủ<br>
+├── 📖 <strong>SUMMARY.md</strong> - Tóm lược hệ thống<br>
+├── 📖 <strong>QUICK_START.md</strong> - Hướng dẫn nhanh<br>
+├── 📖 <strong>HUONG_DAN_TRIEN_KHAI.md</strong> - Hướng dẫn chi tiết<br>
+├── 🔌 <strong>API_DOCUMENTATION.py</strong> - Hướng dẫn sử dụng API<br>
+├── 📦 <strong>requirements.txt</strong> - Danh sách dependencies<br>
+└── .gitignore - Git ignore rules<br>
+                </div>
+            </div>
+            
+            <!-- Features -->
+            <div class="section">
+                <h2 class="section-title">✨ Các tính năng chính</h2>
+                <div class="features">
+                    <div class="feature-card">
+                        <h4>🌐 Giao diện Web</h4>
+                        <p>Streamlit web app với layout 2 cột, dễ sử dụng, hiển thị kết quả rõ ràng</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📋 Rule-based Detection</h4>
+                        <p>30+ từ khóa lừa đảo, gán điểm, ngưỡng quyết định = 3</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🤖 ML Detection</h4>
+                        <p>Logistic Regression + TF-IDF, xác suất lừa đảo, huấn luyện tự động</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔄 So sánh phương pháp</h4>
+                        <p>So sánh trực quan giữa 2 phương pháp, hiển thị sự đồng ý</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📊 Metrics & Visualizations</h4>
+                        <p>Chart, metrics, bảng dữ liệu, thông tin chi tiết từng phương pháp</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💾 Model Persistence</h4>
+                        <p>Lưu/tải mô hình ML, tiền xử lý tự động lần đầu</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Start -->
+            <div class="section">
+                <h2 class="section-title">🚀 Hướng dẫn nhanh</h2>
+                <div class="quick-start">
+                    <h3>5 bước để chạy ứng dụng:</h3>
+                    <ol>
+                        <li><strong>Cài Python:</strong> python.org (3.8+), tick "Add to PATH"</li>
+                        <li><strong>Cài dependencies:</strong> <code>python -m pip install -r requirements.txt</code></li>
+                        <li><strong>Chạy ứng dụng:</strong> <code>streamlit run app.py</code></li>
+                        <li><strong>Mở trình duyệt:</strong> http://localhost:8501</li>
+                        <li><strong>Nhập text & phân tích!</strong></li>
+                    </ol>
+                </div>
+                
+                <div class="code-block">
+# Bước 1: Cài dependencies
+python -m pip install -r requirements.txt
+
+# Bước 2: Chạy ứng dụng
+streamlit run app.py
+
+# Bước 3: Kiểm tra hệ thống
+python test_system.py
+                </div>
+            </div>
+            
+            <!-- Usage Examples -->
+            <div class="section">
+                <h2 class="section-title">💡 Ví dụ sử dụng</h2>
+                
+                <h3 style="color: #333; margin-top: 15px;">✅ SCAM Example:</h3>
+                <div class="code-block">
+Input: Chúc mừng bạn trúng thưởng 1 triệu đồng!
+       Hãy click vào đây để xác minh tài khoản ngay!
+
+Rule-based: 🚨 SCAM (Điểm: 7/3, Độ tin cậy: 70%)
+ML:         🚨 SCAM (Xác suất: 95%)
+
+Kết luận: ✅ Cả hai phương pháp đều xác định là SCAM
+                </div>
+                
+                <h3 style="color: #333; margin-top: 15px;">✅ SAFE Example:</h3>
+                <div class="code-block">
+Input: Hôm nay thời tiết đẹp lắm. Bạn khỏe không?
+
+Rule-based: ✅ NOT SCAM (Điểm: 0/3)
+ML:         ✅ NOT SCAM (Xác suất: 5%)
+
+Kết luận: ✅ Cả hai phương pháp đều xác định là SAFE
+                </div>
+            </div>
+            
+            <!-- Technology Stack -->
+            <div class="section">
+                <h2 class="section-title">🔧 Công nghệ sử dụng</h2>
+                <div class="file-list">
+                    <li><span class="file">🐍 Python 3.8+</span> - Ngôn ngữ lập trình</li>
+                    <li><span class="file">🚀 Streamlit 1.28+</span> - Giao diện web</li>
+                    <li><span class="file">📚 NLTK 3.8+</span> - Xử lý ngôn ngữ tự nhiên</li>
+                    <li><span class="file">🤖 Scikit-learn 1.3+</span> - Machine Learning</li>
+                    <li><span class="file">📊 Pandas 2.0+</span> - Xử lý dữ liệu</li>
+                    <li><span class="file">📈 NumPy 1.24+</span> - Tính toán khoa học</li>
+                </div>
+            </div>
+            
+            <!-- File Descriptions -->
+            <div class="section">
+                <h2 class="section-title">📄 Mô tả file</h2>
+                
+                <h3 style="color: #333; margin: 20px 0 10px;">Core Files (Chạy & Xử lý):</h3>
+                <div class="file-list">
+                    <li><span class="file">🚀 app.py</span>
+                        <span class="desc">Ứng dụng Streamlit chính - Chạy file này để khởi động</span>
+                    </li>
+                    <li><span class="file">🔧 nlp_preprocessing.py</span>
+                        <span class="desc">Module tiền xử lý: lowercase, tokenization, stopwords</span>
+                    </li>
+                    <li><span class="file">📊 rule_based_detector.py</span>
+                        <span class="desc">Phát hiện luật định: 30+ từ khóa, ngưỡng = 3</span>
+                    </li>
+                    <li><span class="file">🤖 ml_detector.py</span>
+                        <span class="desc">Phát hiện ML: TF-IDF + Logistic Regression</span>
+                    </li>
+                </div>
+                
+                <h3 style="color: #333; margin: 20px 0 10px;">Data Files:</h3>
+                <div class="file-list">
+                    <li><span class="file">📚 sample_data.py</span>
+                        <span class="desc">15 mẫu Scam + 10 mẫu Safe cho huấn luyện</span>
+                    </li>
+                    <li><span class="file">🧪 test_system.py</span>
+                        <span class="desc">Script kiểm tra: 4 tests (NLP, Rule, ML, Compare)</span>
+                    </li>
+                </div>
+                
+                <h3 style="color: #333; margin: 20px 0 10px;">Documentation Files:</h3>
+                <div class="file-list">
+                    <li><span class="file">📖 README.md</span>
+                        <span class="desc">Tài liệu đầy đủ: mục tiêu, kiến trúc, cách sử dụng</span>
+                    </li>
+                    <li><span class="file">📖 QUICK_START.md</span>
+                        <span class="desc">Hướng dẫn nhanh: 5 bước chạy, ví dụ, troubleshooting</span>
+                    </li>
+                    <li><span class="file">📖 SUMMARY.md</span>
+                        <span class="desc">Tóm lược: file structure, chức năng, cấu hình</span>
+                    </li>
+                    <li><span class="file">📖 HUONG_DAN_TRIEN_KHAI.md</span>
+                        <span class="desc">Hướng dẫn chi tiết: cài đặt, cấu hình, mở rộng</span>
+                    </li>
+                    <li><span class="file">🔌 API_DOCUMENTATION.py</span>
+                        <span class="desc">Hướng dẫn code: cách sử dụng API, ví dụ chi tiết</span>
+                    </li>
+                </div>
+                
+                <h3 style="color: #333; margin: 20px 0 10px;">Config Files:</h3>
+                <div class="file-list">
+                    <li><span class="file">📦 requirements.txt</span>
+                        <span class="desc">Danh sách dependencies (pip install -r)</span>
+                    </li>
+                    <li><span class="file">.gitignore</span>
+                        <span class="desc">Git ignore rules (__pycache__, *.pkl, models/)</span>
+                    </li>
+                </div>
+            </div>
+            
+            <!-- Next Steps -->
+            <div class="section">
+                <h2 class="section-title">📝 Các bước tiếp theo</h2>
+                <ol style="margin-left: 20px; line-height: 2;">
+                    <li><strong>Cài đặt Python:</strong> Tải từ python.org, chọn "Add to PATH"</li>
+                    <li><strong>Cài dependencies:</strong> Chạy lệnh pip install</li>
+                    <li><strong>Chạy ứng dụng:</strong> streamlit run app.py</li>
+                    <li><strong>Test hệ thống:</strong> python test_system.py (tuỳ chọn)</li>
+                    <li><strong>Sử dụng:</strong> Nhập text và phân tích</li>
+                    <li><strong>Tùy chỉnh:</strong> Thêm từ khóa, thay đổi ngưỡng nếu cần</li>
+                    <li><strong>Huấn luyện lại:</strong> Cập nhật dữ liệu và chạy lại</li>
+                </ol>
+            </div>
+            
+            <!-- Support -->
+            <div class="quick-start" style="margin-top: 20px; background: #fff3cd; border-left-color: #ffc107;">
+                <h3 style="color: #856404;">⚠️ Gặp lỗi?</h3>
+                <ul style="margin-left: 20px;">
+                    <li>❌ "python not found" → Cài Python, restart máy</li>
+                    <li>❌ "streamlit not found" → Chạy: <code>python -m pip install streamlit</code></li>
+                    <li>❌ "Port 8501 in use" → Dùng: <code>streamlit run app.py --server.port 8502</code></li>
+                    <li>✅ Test hệ thống: Chạy <code>python test_system.py</code></li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>🛡️ Scam Detection Tool MVP - Triển khai thành công ✅</p>
+            <p>Phát triển cho mục đích học tập và nghiên cứu</p>
+        </footer>
+    </div>
+</body>
+</html>
